@@ -1,0 +1,236 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 5,
+  "summary": "Build a modern, Gen-Z styled notes platform for engineering students with user accounts to browse/search/upload/download notes (free & premium), plus an admin panel to moderate content, manage premium pricing, view analytics, and process payments with admin bank settlement details.",
+  "architectural_notes": [
+    "Modern Gen-Z UI with responsive design (mobile-first), animations, gradient/neon style.",
+    "Role-based access: user vs admin; admin-only moderation and bank details access.",
+    "Payments: premium note purchase flow with gateway settlement to admin account; store payment transactions.",
+    "Content workflow: user uploads require admin approval before becoming visible.",
+    "Data model includes Users, Notes, Admin, Payments; track likes/downloads and note pricing.",
+    "Security: password hashing, email verification, rate-limit admin login; encrypt sensitive bank details; consider virus scanning uploads.",
+    "Rebranding/config: site name = EngiNotes; support email = archanamusr@gmail.com; contact phone = 9944211620 (shown on Contact/About/footer as applicable).",
+    "Admin access remains via backend allowlist of Internet Identity principals; configure allowlist to a single owner/admin principal (do not store or hard-code passwords)."
+  ],
+  "known_issues": [],
+  "isFixRequest": false,
+  "imageRequirements": "## Required Images\n- A modern flat vector logo mark with an \"E\" + notebook/engineering motif, warm palette (no blue/purple), transparent background (logo-enginotes.dim_512x512.png)",
+  "existing_features": [
+    {
+      "id": "feature-implement-internet-identity-login-for-all-users-and-store-a-user-profile-record-in-the-backend-keyed-by-principal-profile-fields-displayname-email-phone-createdat-allow-users-to-view-and-edit-their-profile-fields-after-logging-in",
+      "title": "Implement Internet Identity login for all users, and store a user profile record in the backend keyed by Principal (profile fields: displayName, email, phone, createdAt). Allow users to view and edit their profile fields after logging in.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-the-core-student-facing-notes-experience-browse-notes-with-filters-branch-semester-subject-full-text-search-by-title-subject-description-and-a-responsive-notes-grid-list-with-note-details-free-premium-badge-price-if-premium-uploader-created-date-like-count-download-count",
+      "title": "Create the core student-facing notes experience: browse notes with filters (branch, semester, subject), full-text search by title/subject/description, and a responsive notes grid/list with note details (free/premium badge, price if premium, uploader, created date, like count, download count).",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-pdf-note-storage-and-delivery-allow-uploading-pdf-files-downloading-viewing-pdfs-and-tracking-downloads-per-user-and-per-note-show-each-user-a-saved-downloads-list-in-their-profile",
+      "title": "Implement PDF note storage and delivery: allow uploading PDF files, downloading/viewing PDFs, and tracking downloads per user and per note. Show each user a \"Saved downloads\" list in their profile.",
+      "reqIds": [
+        "REQ-3"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-user-uploads-workflow-with-admin-moderation-user-submitted-notes-must-enter-a-pending-state-only-approved-notes-become-visible-in-student-browse-search-users-can-see-the-status-of-their-uploads-pending-approved-rejected-in-their-profile",
+      "title": "Add user uploads workflow with admin moderation: user-submitted notes must enter a Pending state; only approved notes become visible in student browse/search. Users can see the status of their uploads (Pending/Approved/Rejected) in their profile.",
+      "reqIds": [
+        "REQ-4"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-an-admin-system-with-secure-access-based-on-an-allowlist-of-admin-principals-stored-in-the-backend-provide-an-admin-panel-with-notes-management-create-upload-edit-metadata-soft-delete-restore-permanent-delete-moderation-queue-approve-reject-user-list-basic-details-and-analytics-total-users-total-notes-pending-approvals-total-downloads-top-subjects",
+      "title": "Create an admin system with secure access based on an allowlist of admin Principals stored in the backend. Provide an Admin Panel with: notes management (create/upload, edit metadata, soft delete/restore, permanent delete), moderation queue (approve/reject), user list (basic details), and analytics (total users, total notes, pending approvals, total downloads, top subjects).",
+      "reqIds": [
+        "REQ-6"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-implement-premium-notes-monetization-using-a-built-in-purchase-request-flow-no-external-payment-gateway-users-can-request-access-to-a-premium-note-and-submit-a-payment-reference-transaction-note-admin-reviews-requests-and-marks-them-approved-rejected-approved-purchases-unlock-the-premium-pdf-for-that-user-only-maintain-purchase-records-and-show-purchase-history-to-the-user-and-admin",
+      "title": "Implement premium notes monetization using a built-in \"Purchase Request\" flow (no external payment gateway): users can request access to a premium note and submit a payment reference/transaction note; admin reviews requests and marks them Approved/Rejected; approved purchases unlock the premium PDF for that user only. Maintain purchase records and show purchase history to the user and admin.",
+      "reqIds": [
+        "REQ-7"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-admin-only-bank-details-management-in-the-backend-and-admin-panel-ui-fields-accountholdername-accountnumber-ifsc-bankname-upi-id-ensure-bank-details-are-never-shown-to-non-admin-users-users-only-see-generic-payment-instructions-plus-the-admin-provided-upi-id-optional-if-the-admin-chooses-to-display-it",
+      "title": "Add Admin-only bank details management in the backend and Admin Panel UI (fields: accountHolderName, accountNumber, IFSC, bankName, UPI ID). Ensure bank details are never shown to non-admin users; users only see generic payment instructions plus the admin-provided UPI ID (optional) if the admin chooses to display it.",
+      "reqIds": [
+        "REQ-8"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-a-real-time-feel-for-students-by-implementing-auto-refresh-for-notes-moderation-status-and-purchase-status-using-react-query-refetch-intervals-and-manual-refresh-controls-no-websockets",
+      "title": "Add a \"real-time\" feel for students by implementing auto-refresh for notes, moderation status, and purchase status using React Query refetch intervals and manual refresh controls (no WebSockets).",
+      "reqIds": [
+        "REQ-9"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-create-a-coherent-gen-z-visual-theme-not-blue-purple-define-a-consistent-palette-typography-rounded-card-system-and-micro-interactions-animations-across-home-notes-upload-profile-login-and-admin-pages-using-tailwind-existing-ui-components-compose-shadcn-components-without-editing-immutable-ui-sources",
+      "title": "Create a coherent Gen-Z visual theme (not blue/purple): define a consistent palette, typography, rounded card system, and micro-interactions/animations across Home, Notes, Upload, Profile, Login, and Admin pages using Tailwind + existing UI components (compose shadcn components without editing immutable UI sources).",
+      "reqIds": [
+        "REQ-10"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-generate-and-include-essential-site-pages-and-navigation-home-value-prop-cta-notes-upload-profile-admin-panel-and-simple-about-contact-pages-ensure-route-guarding-for-authenticated-admin-only-pages",
+      "title": "Generate and include essential site pages and navigation: Home (value prop + CTA), Notes, Upload, Profile, Admin Panel, and simple About/Contact pages. Ensure route guarding for authenticated/admin-only pages.",
+      "reqIds": [
+        "REQ-11"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-required-static-generated-images-to-the-frontend-and-use-them-in-the-ui-store-in-frontend-public-assets-generated",
+      "title": "Add required static generated images to the frontend and use them in the UI (store in frontend/public/assets/generated).",
+      "reqIds": [
+        "REQ-12"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-rebrand-all-user-facing-text-references-of-notehub-to-enginotes-across-the-frontend-including-header-branding-and-page-copy-e-g-home-about-and-any-ctas-that-mention-the-product-name",
+      "title": "Rebrand all user-facing text references of \"NoteHub\" to \"EngiNotes\" across the frontend, including header branding and page copy (e.g., Home, About, and any CTAs that mention the product name).",
+      "reqIds": [
+        "REQ-13"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-the-site-metadata-and-favicon-to-match-the-new-brand-change-the-html-document-title-from-notehub-engineering-notes-platform-to-enginotes-engineering-notes-platform-and-use-the-new-enginotes-logo-for-the-favicon",
+      "title": "Update the site metadata and favicon to match the new brand: change the HTML document title from \"NoteHub - Engineering Notes Platform\" to \"EngiNotes - Engineering Notes Platform\" and use the new EngiNotes logo for the favicon.",
+      "reqIds": [
+        "REQ-14"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-update-contact-page-support-emails-to-use-archanamusr-gmail-com-for-both-support-and-feedback-mailto-links-and-displayed-text",
+      "title": "Update Contact page support emails to use archanamusr@gmail.com for both support and feedback mailto links and displayed text.",
+      "reqIds": [
+        "REQ-15"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-add-the-contact-phone-number-9944211620-to-the-contact-page-as-a-clearly-visible-contact-option-in-addition-to-email",
+      "title": "Add the contact phone number \"9944211620\" to the Contact page as a clearly visible contact option (in addition to email).",
+      "reqIds": [
+        "REQ-16"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-replace-the-current-header-logo-image-with-the-new-enginotes-logo-asset-and-update-its-accessible-label-alt-text-to-enginotes",
+      "title": "Replace the current header logo image with the new EngiNotes logo asset and update its accessible label (alt text) to \"EngiNotes\".",
+      "reqIds": [
+        "REQ-17"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-ensure-admin-only-actions-editing-entry-details-and-managing-the-payment-process-via-the-admin-panel-remain-restricted-to-the-backend-admin-allowlist-and-remove-any-insecure-email-password-based-gating-or-password-storage-do-not-store-or-hard-code-the-provided-password",
+      "title": "Ensure admin-only actions (editing entry details and managing the payment process via the Admin panel) remain restricted to the backend admin allowlist, and remove any insecure email/password-based gating or password storage (do not store or hard-code the provided password).",
+      "reqIds": [
+        "REQ-18"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "User authentication & accounts (signup/login with name, email, phone; profile with saved downloads & uploaded notes)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Notes browsing & discovery (branch/semester/subject filters, search bar, responsive UI)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-3",
+      "summary": "Notes download system for PDFs (track downloads, saved downloads)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-4",
+      "summary": "User note upload workflow with admin approval/moderation before publishing",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-5",
+      "summary": "Ratings/likes system for notes",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-6",
+      "summary": "Premium notes monetization (set price per note, lock/unlock after purchase)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-7",
+      "summary": "Payment gateway integration (e.g., Razorpay/Stripe) with transaction records and purchase unlocking",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-8",
+      "summary": "Admin panel (admin login, upload/delete/edit notes, approve user uploads, manage users, view payments)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-9",
+      "summary": "Admin analytics dashboard (downloads, revenue, popular subjects, pending approvals)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-10",
+      "summary": "Admin bank details management for settlements (store securely/encrypted; admin-only access)",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-15",
+      "summary": "Implement likes/ratings for notes: logged-in users can like a note (toggle like/unlike) and optionally set a 1–5 rating once per note. Aggregate counts/averages are shown on note cards and note detail view.",
+      "reqIds": [
+        "REQ-5"
+      ],
+      "status": "pending"
+    },
+    {
+      "id": "AR-16",
+      "summary": "Rebrand site to EngiNotes: update website name and header logo text; set support email to archanamusr@gmail.com and contact phone to 9944211620; ensure only the single owner/admin account can edit entry details and manage payment process via the existing admin allowlist (no stored/hard-coded passwords)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "gameProjectType": "none",
+  "projectName": "EngiNotes",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

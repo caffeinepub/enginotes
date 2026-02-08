@@ -1,0 +1,148 @@
+{
+  "kind": "build_request",
+  "title": "Rebrand to EngiNotes + update support contact details and owner-only admin access",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "text": "Rebrand all user-facing text references of \"NoteHub\" to \"EngiNotes\" across the frontend, including header branding and page copy (e.g., Home, About, and any CTAs that mention the product name).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "change website name into EngiNotes and the logo and the email id is archanamusr@gmail.com for the email support and the contact number is \"9944211620\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "The header brand text displays \"EngiNotes\" (not \"NoteHub\").",
+        "Home page headings/sections that say \"NoteHub\" or \"Notes Hub\" are updated to \"EngiNotes\" where they refer to the product name.",
+        "About page title \"About NoteHub\" and mission copy referencing \"NoteHub\" are updated to \"EngiNotes\".",
+        "No visible UI text shows \"NoteHub\" after the change (excluding external links such as caffeine.ai)."
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "text": "Update the site metadata and favicon to match the new brand: change the HTML document title from \"NoteHub - Engineering Notes Platform\" to \"EngiNotes - Engineering Notes Platform\" and use the new EngiNotes logo for the favicon.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "change website name into EngiNotes and the logo"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/index.html` `<title>` uses \"EngiNotes - Engineering Notes Platform\".",
+        "`frontend/index.html` favicon link points to the EngiNotes logo asset under `/assets/generated/`."
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "text": "Update Contact page support emails to use archanamusr@gmail.com for both support and feedback mailto links and displayed text.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "the email id is archanamusr@gmail.com for the email support"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact page \"Email Support\" button links to `mailto:archanamusr@gmail.com` and displays `archanamusr@gmail.com`.",
+        "Contact page \"Feedback\" button links to `mailto:archanamusr@gmail.com` and displays `archanamusr@gmail.com`."
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "text": "Add the contact phone number \"9944211620\" to the Contact page as a clearly visible contact option (in addition to email).",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "the contact number is \"9944211620\""
+        ]
+      },
+      "acceptanceCriteria": [
+        "Contact page displays phone number \"9944211620\" in its contact options section.",
+        "Phone number is actionable on mobile (e.g., uses a `tel:` link) and does not replace the email options."
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "text": "Replace the current header logo image with the new EngiNotes logo asset and update its accessible label (alt text) to \"EngiNotes\".",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "change website name into EngiNotes and the logo"
+        ]
+      },
+      "acceptanceCriteria": [
+        "`frontend/src/components/navigation/AppHeader.tsx` uses the new EngiNotes logo file under `/assets/generated/` instead of `/assets/generated/logo-notes.dim_512x512.png`.",
+        "Header logo `alt` text is \"EngiNotes\".",
+        "Branding in the header shows the EngiNotes logo + \"EngiNotes\" text consistently on desktop and mobile."
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "text": "Ensure admin-only actions (editing entry details and managing the payment process via the Admin panel) remain restricted to the backend admin allowlist, and remove any insecure email/password-based gating or password storage (do not store or hard-code the provided password).",
+      "target": "both",
+      "source": {
+        "messageIds": [
+          "msg-4",
+          "msg-5"
+        ],
+        "quotes": [
+          "the only acces to change the entery details and the payment processs is only access by this email account only with the password of \"Archu@2005\"",
+          "I cannot set or store passwords like the one you provided, and I cannot restrict admin access by email in an insecure way.",
+          "the platform uses Internet Identity only."
+        ]
+      },
+      "acceptanceCriteria": [
+        "No password value (including \"Archu@2005\") is stored or hard-coded anywhere in frontend or backend code.",
+        "Admin panel routes and admin-only UI continue to be gated by the existing admin allowlist check (Internet Identity Principal-based), not by email/password.",
+        "Non-admin authenticated users cannot access admin settings for note management or bank/payment settings and see an access-denied UI when attempting to access `/admin`."
+      ]
+    }
+  ],
+  "constraints": [
+    "Use English for any user-facing text.",
+    "Do not implement or store email+password authentication; authentication must remain Internet Identity only.",
+    "Do not edit files under `frontend/src/components/ui` or any immutable paths listed in SYSTEM_CONTEXT; compose existing UI components instead.",
+    "Backend must remain a single Motoko actor (`backend/main.mo`)."
+  ],
+  "nonGoals": [
+    "Implementing third-party authentication (Google/Facebook/GitHub/Auth0) or custom email/password login.",
+    "Implementing a payment gateway (Razorpay/Stripe) as part of this change.",
+    "Changing note/purchase/moderation business logic beyond the branding/contact updates and maintaining existing admin allowlist gating."
+  ],
+  "imageRequirements": {
+    "required": [
+      "A modern flat vector logo mark with an \"E\" + notebook/engineering motif, warm palette (no blue/purple), transparent background (logo-enginotes.dim_512x512.png)"
+    ],
+    "edits": []
+  },
+  "userProfileUpdate": {
+    "goalsToAdd": [],
+    "goalsToRemove": [],
+    "preferencesToAdd": [],
+    "preferencesToRemove": [],
+    "miscToAdd": [],
+    "miscToRemove": [],
+    "fieldsToSet": {},
+    "fieldsToDelete": []
+  }
+}

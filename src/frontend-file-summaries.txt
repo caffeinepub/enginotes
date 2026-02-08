@@ -1,0 +1,21 @@
+{
+  "frontend/src/App.tsx": "Main application component with TanStack Router setup, route definitions with auth/admin guards, and theme provider integration.",
+  "frontend/src/hooks/useQueries.ts": "React Query hooks for all backend operations including profile management, admin functions, bank details, note uploads, moderation, purchases, and engagement (likes/ratings).",
+  "frontend/src/components/auth/AuthGate.tsx": "Authentication gate component that redirects unauthenticated users to login and prompts for profile completion on first login.",
+  "frontend/src/components/auth/AdminGate.tsx": "Admin authorization gate that blocks non-admin users from accessing admin-only routes using Principal-based allowlist checks with a clear access denied message.",
+  "frontend/src/components/auth/LoginButton.tsx": "Reusable login/logout button component with Internet Identity integration and query cache clearing on logout.",
+  "frontend/src/components/layout/AppLayout.tsx": "Main layout wrapper component that provides consistent header, footer, and content structure across all pages.",
+  "frontend/src/components/navigation/AppHeader.tsx": "Responsive header with EngiNotes logo and branding, navigation links, login button, and conditional admin link visibility based on user role.",
+  "frontend/src/components/navigation/AppFooter.tsx": "Footer component with branding attribution and navigation links.",
+  "frontend/src/pages/Home.tsx": "Landing page with hero section featuring EngiNotes branding, feature cards, and call-to-action promoting note browsing and uploads.",
+  "frontend/src/pages/Login.tsx": "Dedicated login page with EngiNotes branding, Internet Identity sign-in, feature highlights, and automatic redirect after authentication.",
+  "frontend/src/pages/Notes.tsx": "Notes browsing page with search/filter UI and placeholder cards (awaiting backend query methods for real data).",
+  "frontend/src/pages/Upload.tsx": "Note upload page with form for title/description/subject, PDF file picker with progress tracking, and premium toggle.",
+  "frontend/src/pages/Profile.tsx": "User profile page with tabs for personal info editing, downloads, uploads, and purchase history (some sections awaiting backend queries).",
+  "frontend/src/pages/Admin.tsx": "Admin panel with tabs for moderation, purchases, users, analytics, and settings (bank details form accessible only to admins via Principal-based authorization).",
+  "frontend/src/components/admin/BankDetailsForm.tsx": "Admin-only form for managing bank account details and payment display settings with secure save functionality.",
+  "frontend/src/pages/About.tsx": "About page explaining EngiNotes platform's mission, how it works, quality moderation, and premium content system.",
+  "frontend/src/pages/Contact.tsx": "Contact page with updated email (archanamusr@gmail.com), phone number (9944211620), and FAQ section covering common user questions.",
+  "frontend/src/index.css": "Global styles with warm Gen-Z color palette (coral/orange primary), OKLCH color system, and custom utilities for grid patterns.",
+  "frontend/index.html": "HTML entry point with updated EngiNotes branding, favicon pointing to new logo asset, and page title."
+}

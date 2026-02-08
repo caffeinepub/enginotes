@@ -1,0 +1,136 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "EngiNotes rebrand, contact updates, and admin allowlist-only gating (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-13",
+      "summary": "Rebrand all user-facing product name references from NoteHub/Notes Hub to EngiNotes across the frontend UI.",
+      "acceptanceCriteria": [
+        "The header brand text displays \"EngiNotes\" (not \"NoteHub\").",
+        "Home page headings/sections that say \"NoteHub\" or \"Notes Hub\" are updated to \"EngiNotes\" where they refer to the product name.",
+        "About page title \"About NoteHub\" and mission copy referencing \"NoteHub\" are updated to \"EngiNotes\".",
+        "No visible UI text shows \"NoteHub\" after the change (excluding external links such as caffeine.ai)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/navigation/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Update header brand text from \"NoteHub\" to \"EngiNotes\" and ensure consistent branding copy in desktop/mobile header areas. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Home.tsx",
+          "operation": "modify",
+          "description": "Update Home page product-name copy (e.g., hero 'Notes Hub', 'Why Choose NoteHub?', CTA paragraph) to use \"EngiNotes\" consistently. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/About.tsx",
+          "operation": "modify",
+          "description": "Update About page title and mission copy to use \"EngiNotes\" instead of \"NoteHub\". Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Login.tsx",
+          "operation": "modify",
+          "description": "Update login welcome/branding copy from \"NoteHub\" to \"EngiNotes\". Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-14",
+      "summary": "Update HTML document title and favicon to match the EngiNotes brand and new logo asset.",
+      "acceptanceCriteria": [
+        "`frontend/index.html` `<title>` uses \"EngiNotes - Engineering Notes Platform\".",
+        "`frontend/index.html` favicon link points to the EngiNotes logo asset under `/assets/generated/`."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/public/assets/generated/logo-enginotes.dim_512x512.png",
+          "operation": "create",
+          "description": "Add the generated EngiNotes logo asset (transparent background) for use as favicon and header logo: frontend/public/assets/generated/logo-enginotes.dim_512x512.png. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Change the document <title> to \"EngiNotes - Engineering Notes Platform\" and update the favicon link to reference frontend/public/assets/generated/logo-enginotes.dim_512x512.png. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-15",
+      "summary": "Update Contact page support and feedback email links/text to archanamusr@gmail.com.",
+      "acceptanceCriteria": [
+        "Contact page \"Email Support\" button links to `mailto:archanamusr@gmail.com` and displays `archanamusr@gmail.com`.",
+        "Contact page \"Feedback\" button links to `mailto:archanamusr@gmail.com` and displays `archanamusr@gmail.com`."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Contact.tsx",
+          "operation": "modify",
+          "description": "Replace support@notehub.example.com and feedback@notehub.example.com with archanamusr@gmail.com for both mailto links and displayed button text. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-16",
+      "summary": "Add the phone number 9944211620 as a prominent, actionable contact option on the Contact page.",
+      "acceptanceCriteria": [
+        "Contact page displays phone number \"9944211620\" in its contact options section.",
+        "Phone number is actionable on mobile (e.g., uses a `tel:` link) and does not replace the email options."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/pages/Contact.tsx",
+          "operation": "modify",
+          "description": "Add a clearly visible phone contact option showing \"9944211620\" with an actionable tel: link, alongside (not replacing) the existing email options. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-17",
+      "summary": "Replace the header logo image with the new EngiNotes logo asset and update alt text to EngiNotes.",
+      "acceptanceCriteria": [
+        "`frontend/src/components/navigation/AppHeader.tsx` uses the new EngiNotes logo file under `/assets/generated/` instead of `/assets/generated/logo-notes.dim_512x512.png`.",
+        "Header logo `alt` text is \"EngiNotes\".",
+        "Branding in the header shows the EngiNotes logo + \"EngiNotes\" text consistently on desktop and mobile."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/navigation/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Update the header logo src to use frontend/public/assets/generated/logo-enginotes.dim_512x512.png and set the logo alt text to \"EngiNotes\"; confirm the logo+brand text pairing is consistent across desktop and mobile menu states. Verify the component's usage instructions before implementing."
+        }
+      ]
+    },
+    {
+      "id": "REQ-18",
+      "summary": "Keep admin-only UI restricted by existing Principal-based admin allowlist checks and remove any email/password gating or password storage from the frontend.",
+      "acceptanceCriteria": [
+        "No password value (including \"Archu@2005\") is stored or hard-coded anywhere in frontend or backend code.",
+        "Admin panel routes and admin-only UI continue to be gated by the existing admin allowlist check (Internet Identity Principal-based), not by email/password.",
+        "Non-admin authenticated users cannot access admin settings for note management or bank/payment settings and see an access-denied UI when attempting to access `/admin`."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/auth/AdminGate.tsx",
+          "operation": "modify",
+          "description": "Audit and ensure the /admin gating remains solely based on the existing admin allowlist check (useIsAdmin/isCallerAdmin). Remove/avoid any email/password checks, prompts, or stored secrets; keep the Access Denied UI for non-admin users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/App.tsx",
+          "operation": "modify",
+          "description": "Confirm the /admin route remains wrapped with AdminGate and does not introduce any alternative email/password gating logic; keep routing consistent. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/components/navigation/AppHeader.tsx",
+          "operation": "modify",
+          "description": "Ensure the Admin navigation link remains conditional on the existing admin allowlist state (useIsAdmin) and does not expose admin actions to non-admin users. Verify the component's usage instructions before implementing."
+        },
+        {
+          "path": "frontend/src/pages/Admin.tsx",
+          "operation": "modify",
+          "description": "Audit the Admin panel UI for any references to email/password-based access and remove them if present; keep admin-only actions accessible only after AdminGate renders the page. Verify the component's usage instructions before implementing."
+        }
+      ]
+    }
+  ]
+}

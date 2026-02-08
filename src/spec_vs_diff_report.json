@@ -1,0 +1,54 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-08T06:56:48.347Z",
+  "summary": "Branding was updated in key UI surfaces (header, Home, About, Login) and the Contact page support details were updated (email + new phone option). Site metadata (title + favicon) was updated. Some broader UI/content changes appear beyond the requested rebrand/contact/admin-access scope, and the diff does not show rebranding across all frontend surfaces (e.g., Footer/other pages).",
+  "missing_requirements": [
+    {
+      "id": "REQ-13",
+      "requirement": "Rebrand all user-facing text references of \"NoteHub\" to \"EngiNotes\" across the frontend (no visible UI text shows \"NoteHub\" after the change).",
+      "reason": "The diff shows rebranding in AppHeader, Home, About, and Login, but does not include edits for other user-facing surfaces (e.g., footer or other pages/components). Since those files are not modified in this diff, it is not evidenced that all remaining \"NoteHub\" references were removed across the entire frontend.",
+      "evidence": [
+        "frontend/src/components/navigation/AppHeader.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/About.tsx",
+        "frontend/src/pages/Login.tsx"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a \"Frequently Asked Questions\" section and additional FAQ copy on the Contact page.",
+      "reason": "The BuildRequest only asked to update Contact support emails and add a phone number; it did not request adding an FAQ section or additional informational content.",
+      "evidence": [
+        "frontend/src/pages/Contact.tsx"
+      ]
+    },
+    {
+      "description": "Substantial homepage content/layout rewrite (new hero layout, feature sections, and extensive new marketing copy) beyond simple \"NoteHub\"→\"EngiNotes\" text replacement.",
+      "reason": "REQ-13 requests rebranding text updates, not a broader homepage redesign or new sections/copy.",
+      "evidence": [
+        "frontend/src/pages/Home.tsx"
+      ]
+    },
+    {
+      "description": "Substantial login page content/layout rewrite (feature highlights, additional copy) beyond rebranding.",
+      "reason": "The BuildRequest did not request redesigning the Login page—only rebranding and maintaining Internet Identity authentication.",
+      "evidence": [
+        "frontend/src/pages/Login.tsx"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/index.html",
+    "frontend/src/components/navigation/AppHeader.tsx",
+    "frontend/src/pages/About.tsx",
+    "frontend/src/pages/Contact.tsx",
+    "frontend/src/pages/Home.tsx",
+    "frontend/src/pages/Login.tsx",
+    "project_state.json"
+  ]
+}

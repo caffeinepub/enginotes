@@ -1,0 +1,128 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-rebrand-all-user-facing-text-references-of-notehub-to-enginotes-across-the-frontend-including-header-branding-and-page-copy-e-g-home-about-and-any-ctas-that-mention-the-product-name",
+      "featureTitle": "Rebrand all user-facing text references of \"NoteHub\" to \"EngiNotes\" across the frontend, including header branding and page copy (e.g., Home, About, and any CTAs that mention the product name).",
+      "files": [
+        "frontend/src/components/navigation/AppHeader.tsx",
+        "frontend/src/pages/About.tsx",
+        "frontend/src/pages/Home.tsx",
+        "frontend/src/pages/Login.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-13"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-the-site-metadata-and-favicon-to-match-the-new-brand-change-the-html-document-title-from-notehub-engineering-notes-platform-to-enginotes-engineering-notes-platform-and-use-the-new-enginotes-logo-for-the-favicon",
+      "featureTitle": "Update the site metadata and favicon to match the new brand: change the HTML document title from \"NoteHub - Engineering Notes Platform\" to \"EngiNotes - Engineering Notes Platform\" and use the new EngiNotes logo for the favicon.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-14"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-update-contact-page-support-emails-to-use-archanamusr-gmail-com-for-both-support-and-feedback-mailto-links-and-displayed-text",
+      "featureTitle": "Update Contact page support emails to use archanamusr@gmail.com for both support and feedback mailto links and displayed text.",
+      "files": [
+        "frontend/src/pages/Contact.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-15"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-add-the-contact-phone-number-9944211620-to-the-contact-page-as-a-clearly-visible-contact-option-in-addition-to-email",
+      "featureTitle": "Add the contact phone number \"9944211620\" to the Contact page as a clearly visible contact option (in addition to email).",
+      "files": [
+        "frontend/src/pages/Contact.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-16"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-replace-the-current-header-logo-image-with-the-new-enginotes-logo-asset-and-update-its-accessible-label-alt-text-to-enginotes",
+      "featureTitle": "Replace the current header logo image with the new EngiNotes logo asset and update its accessible label (alt text) to \"EngiNotes\".",
+      "files": [
+        "frontend/src/components/navigation/AppHeader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-17"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-ensure-admin-only-actions-editing-entry-details-and-managing-the-payment-process-via-the-admin-panel-remain-restricted-to-the-backend-admin-allowlist-and-remove-any-insecure-email-password-based-gating-or-password-storage-do-not-store-or-hard-code-the-provided-password",
+      "featureTitle": "Ensure admin-only actions (editing entry details and managing the payment process via the Admin panel) remain restricted to the backend admin allowlist, and remove any insecure email/password-based gating or password storage (do not store or hard-code the provided password).",
+      "files": [
+        "frontend/src/components/navigation/AppHeader.tsx"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-18"
+      ],
+      "confidence": "high"
+    }
+  ]
+}
